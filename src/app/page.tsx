@@ -42,15 +42,15 @@ export default function Home() {
     },
   };
 
- const itemVars = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 100 } },
-};
+  const itemVars = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 100 } },
+  };
 
   const fadeUpVariant = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } }
-};
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } }
+  };
 
   return (
     <main className="relative w-full bg-[#050505] font-sans selection:bg-[#64CEFB] selection:text-black">
@@ -110,35 +110,35 @@ export default function Home() {
           </motion.nav>
         </div>
 
-        {/* --- 1. HERO SECTION --- */}
-        <section className="flex min-h-screen w-full max-w-4xl flex-col items-center justify-center px-4 sm:px-6 text-center pt-16 pb-24">
-          <motion.div variants={containerVars} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex flex-col items-center">
+        {/* --- 1. HERO SECTION (RESTORED & COMPRESSED FOR MOBILE) --- */}
+        <section className="flex min-h-0 md:min-h-screen w-full max-w-4xl flex-col items-center justify-center px-4 sm:px-6 text-center pt-6 pb-8 md:pt-16 md:pb-24 relative">
+          <motion.div variants={containerVars} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex flex-col items-center w-full">
             
-            <motion.div variants={itemVars} className="mb-6 flex items-center space-x-2 rounded-full border border-[#64CEFB]/30 bg-[#64CEFB]/10 px-3 py-1.5 sm:px-4 sm:py-2 backdrop-blur-md">
+            <motion.div variants={itemVars} className="mt-2 mb-4 md:mt-0 md:mb-6 flex items-center space-x-2 rounded-full border border-[#64CEFB]/30 bg-[#64CEFB]/10 px-3 py-1.5 sm:px-4 sm:py-2 backdrop-blur-md">
               <Zap className="h-3 w-3 text-[#64CEFB]" />
               <span className="font-mono text-[9px] sm:text-[10px] font-semibold tracking-widest text-[#64CEFB] uppercase">
                 Quantitative Alpha Pipeline Active
               </span>
             </motion.div>
 
-            <motion.h1 variants={itemVars} className="flex flex-col text-5xl font-medium tracking-tighter sm:text-6xl md:text-7xl lg:text-[100px] leading-[0.9]">
+            <motion.h1 variants={itemVars} className="flex flex-col text-4xl sm:text-6xl md:text-7xl lg:text-[100px] leading-[0.95] md:leading-[0.9] font-medium tracking-tighter">
               <span className="text-white drop-shadow-2xl">Detect</span>
               <ShinyText text="Microtrends." />
             </motion.h1>
 
-            <motion.p variants={itemVars} className="mx-auto mt-6 max-w-xl text-sm sm:text-base text-white/50 px-4">
+            <motion.p variants={itemVars} className="mx-auto mt-3 md:mt-6 max-w-xl text-xs sm:text-base text-white/50 px-2 sm:px-4 leading-relaxed">
               Archimedes aggregates non-traditional data like price, volume, sentiment, and on-chain metrics to validate financial microtrends 48-72 hours before mainstream adoption.
             </motion.p>
 
-            <motion.div variants={itemVars} className="mt-8 flex items-center space-x-6">
-              <Link href="/terminal" className="group flex items-center space-x-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 sm:px-8 sm:py-3.5 backdrop-blur-xl transition-all hover:bg-white/20 hover:border-[#64CEFB]/50 hover:shadow-[0_0_30px_rgba(100,206,251,0.2)]">
+            <motion.div variants={itemVars} className="mt-5 md:mt-8 mb-4 md:mb-0 flex items-center space-x-6">
+              <Link href="/terminal" className="group flex items-center space-x-2 rounded-full border border-white/20 bg-white/10 px-6 py-2.5 sm:px-8 sm:py-3.5 backdrop-blur-xl transition-all hover:bg-white/20 hover:border-[#64CEFB]/50 hover:shadow-[0_0_30px_rgba(100,206,251,0.2)]">
                 <span className="text-sm font-semibold text-white">Deploy Agent</span>
                 <ArrowRight className="h-4 w-4 text-white/70 transition-transform group-hover:translate-x-1 group-hover:text-white" />
               </Link>
             </motion.div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.5, duration: 1 }} className="absolute bottom-8 flex flex-col items-center space-y-2">
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.5, duration: 1 }} className="hidden sm:flex absolute bottom-8 flex flex-col items-center space-y-2">
             <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.3em] text-white/30">Explore Architecture</span>
             <ChevronDown className="h-3 w-3 sm:h-4 sm:w-4 text-white/30 animate-bounce" />
           </motion.div>
@@ -193,7 +193,6 @@ export default function Home() {
             </div>
             
             <div className="flex flex-col sm:flex-row md:flex-col space-y-3 sm:space-y-0 sm:space-x-3 md:space-x-0 md:space-y-3 w-full md:w-auto">
-              {/* --- DOCUMENT LINK UPDATED --- */}
               <a 
                 href="/Archimedes_Case_Studies.pdf" 
                 target="_blank"
