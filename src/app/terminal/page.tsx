@@ -107,7 +107,7 @@ export default function AgentTerminalPage() {
         }
 
         try {
-          const response = await fetch("http://localhost:8000/api/v1/detect", {
+          const response = await fetch("https://archimedes-0vdm.onrender.com/api/v1/detect", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             // UPDATED: Sending 'query' instead of 'ticker'
