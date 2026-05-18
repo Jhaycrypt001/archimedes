@@ -42,10 +42,10 @@ export default function Home() {
     },
   };
 
-  const itemVars = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } },
-  };
+ const itemVars = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 100 } },
+};
 
   const fadeUpVariant = {
     hidden: { opacity: 0, y: 30 },
