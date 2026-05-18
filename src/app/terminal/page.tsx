@@ -9,13 +9,34 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// --- PURE WEB3: THIRDWEB IMPORTS ---
+// --- PURE WEB3: THIRDWEB IMPORTS & SETUP ---
 import { ConnectButton, useActiveAccount, useActiveWalletChain, useSendTransaction, useWalletBalance } from "thirdweb/react";
 import { createThirdwebClient, prepareTransaction, toWei } from "thirdweb";
+import { inAppWallet, createWallet } from "thirdweb/wallets";
 
-const client = createThirdwebClient({
-  clientId: "b5f59d02f0a5e60261bd9b3c3003158c", 
+// 1. Initialize the Thirdweb Client
+// Replace 'YOUR_THIRDWEB_CLIENT_ID' with your actual Client ID from the thirdweb dashboard
+const client = createThirdwebClient({ 
+  clientId: process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID || "b5f59d02f0a5e60261bd9b3c3003158c" 
 });
+
+// 2. Define Supported Wallets (Enabling All Social & Biometric Options)
+const wallets = [
+  inAppWallet({
+    auth: {
+      options: [
+        "google",
+        "apple",
+        "facebook",
+        "email",
+        "phone",
+        "passkey"
+      ],
+    },
+  }),
+  createWallet("io.metamask"),
+  createWallet("com.coinbase.wallet"),
+];
 
 const Sparkline = ({ data = [], isBullish = true }: { data?: number[], isBullish?: boolean }) => {
   if (!data || data.length === 0) return null;
@@ -270,7 +291,7 @@ export default function AgentTerminalPage() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-blue-900/10 blur-[150px]" />
       </div>
 
-      {/* --- MOBILE HEADER --- */}
+      {/* Mobile Top Navigation Bar */}
       <div className="lg:hidden relative z-50 flex items-center justify-between p-4 border-b border-white/5 bg-[#050505]/80 backdrop-blur-xl sticky top-0">
         <div className="flex items-center space-x-2">
           <div className="h-5 w-5 rounded-lg bg-gradient-to-br from-[#64CEFB] to-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(100,206,251,0.5)]">
@@ -280,7 +301,15 @@ export default function AgentTerminalPage() {
         </div>
         <div className="flex items-center space-x-2 md:space-x-3">
           <div className="scale-75 origin-right flex items-center justify-center">
-            <ConnectButton client={client} theme="dark" />
+            {/* --- UPDATED FOR SOCIAL LOGINS --- */}
+            <ConnectButton 
+              client={client} 
+              wallets={wallets} 
+              theme="dark" 
+              connectButton={{
+                label: "Deploy"
+              }}
+            />
           </div>
           <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="p-2 rounded-lg bg-white/5 border border-white/10">
             {isSidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -346,7 +375,15 @@ export default function AgentTerminalPage() {
               <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-widest">Swarms Node Live</span>
             </div>
             <div className="scale-[0.80] origin-right flex items-center justify-center">
-              <ConnectButton client={client} theme="dark" />
+              {/* --- UPDATED FOR SOCIAL LOGINS ON PC --- */}
+              <ConnectButton 
+                client={client} 
+                wallets={wallets} 
+                theme="dark" 
+                connectButton={{
+                  label: "Deploy Agent Session"
+                }}
+              />
             </div>
           </div>
         </nav>
