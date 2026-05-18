@@ -203,7 +203,7 @@ export default function Home() {
                 View Case Studies
               </a>
               <a 
-                href="https://github.com" 
+                href="https://github.com/Jhaycrypt001/archimedes" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="flex items-center justify-center w-full sm:w-auto rounded-full border border-white/20 bg-transparent px-6 py-3 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-white/10"
@@ -310,7 +310,7 @@ export default function Home() {
               <Link href="#products" className="text-[13px] text-white/50 hover:text-white transition-colors">Ecosystem</Link>
               <Link href="/terminal" className="text-[13px] text-white/50 hover:text-white transition-colors">Terminal</Link>
               <a href="/Archimedes_Case_Studies.pdf" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors">Case Studies</a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors">API Docs</a>
+              <a href="https://github.com/Jhaycrypt001/archimedes" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors">API Docs</a>
               <Link href="#" className="text-[13px] text-white/50 hover:text-white transition-colors">Blog</Link>
             </div>
 
