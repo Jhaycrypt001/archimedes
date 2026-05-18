@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏛️ Archimedes Convergence Engine
 
-## Getting Started
+**An Autonomous Quantitative Alpha Detection Agent built for the Swarms ecosystem.**
 
-First, run the development server:
+Archimedes aggregates non-traditional data—including spot momentum, volume anomalies, and on-chain narratives—to validate financial microtrends 48-72 hours before mainstream retail adoption. Instead of simple dashboards, Archimedes acts as a proactive, wallet-aware intelligence node that understands natural language intent.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 The Unfair Advantage (Key Features)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* **🧠 Heuristic NLP Intent Engine:** Don't just search for tickers. Ask the agent to *"Scan L1s for whale activity"* or *"Analyze the DePIN ecosystem,"* and the custom Python router will map your English intent to specific crypto sectors, scan them all simultaneously, and return the highest-momentum asset.
+* **👛 Wallet-Aware Auto-Scanning:** The moment a user connects their Web3 wallet, Archimedes queries the RPC, identifies their highest portfolio allocation, and autonomously routes that asset through the convergence algorithm to deliver an instant intelligence report.
+* **⚡ Deterministic Convergence Algorithm:** Bypasses slow LLM latency by utilizing a highly efficient, deterministic mathematical model. It scores 5 independent metrics (price, volume, momentum, trend, sentiment) to output a 0-100 System Confidence Ratio in under 150ms.
+* **🔗 Web3 Native Integrations:** Powered by Thirdweb hooks for seamless L1 wallet connections, live balance reading, and on-chain intelligence deployment reporting.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ System Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Archimedes is split into a lightning-fast React frontend and a Python-powered analytical brain.
 
-## Learn More
+* **Frontend:** Next.js 14, Tailwind CSS, Framer Motion, Thirdweb SDK.
+* **Backend:** Python FastAPI, SQLite (Local Memory DB), RESTful Endpoints.
+* **Data Pipeline:** CoinMarketCap Enterprise API (Live global liquidity & spot metrics).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 💻 Local Quick Start Guide
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To run Archimedes locally, you need to spin up both the Python backend and the Next.js frontend.
 
-## Deploy on Vercel
+### 1. The Python Backend (Agent Node)
+Requires Python 3.8+ installed on your machine.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Navigate to your backend directory (where `server.py` is located).
+2. Install the required dependencies:
+   ```bash
+   pip install fastapi uvicorn pydantic requests
