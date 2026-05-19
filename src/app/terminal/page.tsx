@@ -15,7 +15,6 @@ import { createThirdwebClient, prepareTransaction, toWei } from "thirdweb";
 import { inAppWallet, createWallet } from "thirdweb/wallets";
 
 // 1. Initialize the Thirdweb Client
-// Replace 'YOUR_THIRDWEB_CLIENT_ID' with your actual Client ID from the thirdweb dashboard
 const client = createThirdwebClient({ 
   clientId: process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID || "b5f59d02f0a5e60261bd9b3c3003158c" 
 });
@@ -131,8 +130,11 @@ export default function AgentTerminalPage() {
           const response = await fetch("https://archimedes-0vdm.onrender.com/api/v1/detect", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            // UPDATED: Sending 'query' instead of 'ticker'
-            body: JSON.stringify({ query: detectedTicker, user_id: userId }),
+            body: JSON.stringify({ 
+              query: detectedTicker, 
+              target_asset: "Crypto",
+              user_id: userId || "anonymous_user", 
+            }),
           });
 
           if (!response.ok) throw new Error("Engine unreachable");
@@ -156,12 +158,12 @@ export default function AgentTerminalPage() {
     }
   }, [userId, activeChain, balance]);
 
-  // SQLITE DB SYNC
+  // SQLITE DB SYNC (Updated to Render URL)
   useEffect(() => {
     const fetchHistory = async () => {
       if (!userId) return; 
       try {
-        const response = await fetch(`http://localhost:8000/api/v1/history?user_id=${userId}`);
+        const response = await fetch(`https://archimedes-0vdm.onrender.com/api/v1/history?user_id=${userId}`);
         if (response.ok) {
           const data = await response.json();
           const hydratedData = data.map((item: any) => ({
@@ -207,11 +209,15 @@ export default function AgentTerminalPage() {
     generateLogs();
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/detect", {
+      // UPDATED TO RENDER URL
+      const response = await fetch("https://archimedes-0vdm.onrender.com/api/v1/detect", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // UPDATED: Sending the pure natural language string as 'query'
-        body: JSON.stringify({ query: ticker, user_id: userId }),
+        body: JSON.stringify({ 
+          query: ticker, 
+          target_asset: "Crypto",
+          user_id: userId || "anonymous" 
+        }),
       });
 
       if (!response.ok) throw new Error("Engine unreachable");
@@ -404,7 +410,7 @@ export default function AgentTerminalPage() {
               <input
                 type="text"
                 value={ticker}
-                onChange={(e) => setTicker(e.target.value)} // UPDATED: Natural text format
+                onChange={(e) => setTicker(e.target.value)} 
                 placeholder={userId ? "Ask Archimedes (e.g., 'Find me a meme coin breaking out')" : "CONNECT WALLET TO INITIALIZE"}
                 disabled={!userId}
                 className="flex-1 bg-transparent border-none outline-none px-3 py-2.5 md:py-3 text-sm md:text-base font-bold placeholder:text-white/20 tracking-widest disabled:opacity-50"
