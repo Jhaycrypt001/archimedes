@@ -255,6 +255,7 @@ export default function AgentTerminalPage() {
       const payload = {
         agent_id: `ARCHIMEDES-${Math.random().toString(36).substr(2, 6).toUpperCase()}`,
         timestamp: new Date().toISOString(),
+        agent_token_contract: "0x43851687a6C1F1Dc1b08682289545C2bcef5af82",
         on_chain_verification: {
             status: "VERIFIED_ON_L1",
             transaction_hash: receipt.transactionHash, 
